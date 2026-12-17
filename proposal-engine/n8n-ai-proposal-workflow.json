@@ -1,0 +1,10 @@
+﻿{
+  "name": "KaziAI Job Alert & AI Proposal Draft Generator",
+  "nodes": [
+    {"name": "Job Alert Trigger (RSS / Email)", "type": "n8n-nodes-base.webhook", "parameters": {"path": "kaziai-job-alert"}},
+    {"name": "Deduplicate & Parse Job", "type": "n8n-nodes-base.function"},
+    {"name": "RAG Portfolio Retrieval (Qdrant / Local)", "type": "n8n-nodes-base.httpRequest", "parameters": {"url": "http://localhost:6333/collections/portfolio/points/search"}},
+    {"name": "Local Ollama Proposal Draft (llama3.2:3b)", "type": "n8n-nodes-base.httpRequest", "parameters": {"url": "http://localhost:11434/api/generate"}},
+    {"name": "Save to Tracker & Human Review Alert", "type": "n8n-nodes-base.telegram"}
+  ]
+}
